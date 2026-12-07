@@ -7,13 +7,13 @@ A personal library to track owned video games and their completion status.
 | Title | text | required, max 100 chars |
 | Completed | boolean | toggled from the list, default false |
 | Platform | fixed values | PC, PlayStation, Xbox, Switch |
-| Genre | relation | RPG, Action, Shooter, Platformer |
+| Genre | relation | table `categorii`: RPG, Acțiune, Shooter, Platformer (optional) |
 | Owner | relation | the owner of the game (from week 11) |
 
 Sample data used across all stages:
-1. The Witcher 3, completed, PC
-2. God of War, active, PlayStation
-3. Halo Infinite, active, Xbox
+1. The Witcher 3, completed, PC, RPG
+2. God of War, active, PlayStation, Acțiune
+3. Halo Infinite, active, Xbox, Shooter
 
 ## AI usage
 | Stage | Tool | Used for |
@@ -27,6 +27,7 @@ Sample data used across all stages:
 | Stage 7 | Gemini | Controlled form (`JocForm`) with validation, full CRUD API actions, `tw.json`, and `data-testid` attributes. |
 | Stage 8 | Gemini | React Router setup (list, detail, about, 404 pages), shared `Layout`, and CSS Modules migration. |
 | Stage 9 | Gemini | Node.js and Express backend, REST routes, server-side validation, CORS configuration, and removing `json-server`. |
+| Stage 10 | Claude (Claude Code) | MariaDB in Docker Compose, schema with foreign keys, connection pool, parameterized queries with a LEFT JOIN, and editing from the detail page. |
 
 Details per stage:
 - Stage 1: Used Gemini to generate the initial HTML, CSS, and Markdown files. See `ai-log/etapa-01.md`.
@@ -38,12 +39,18 @@ Details per stage:
 - Stage 7: Used Gemini to build the controlled form (`JocForm`) with validation, connect full CRUD actions to the API, and add `tw.json` and `data-testid` attributes. See `ai-log/etapa-07.md`.
 - Stage 8: Used Gemini to set up React Router (list, detail, about, and 404 pages), create a shared `Layout`, and migrate styles to CSS Modules. See `ai-log/etapa-08.md`.
 - Stage 9: Used Gemini to build the Node.js and Express backend, implement REST routes with server-side validation and CORS, and remove `json-server`. See `ai-log/etapa-09.md`.
+- Stage 10: Used Claude (Claude Code) to move the data into MariaDB (Docker Compose, `schema.sql`, `db.js`), rewrite the routes with parameterized queries and a JOIN, and reuse the form for editing on the detail page. See `ai-log/etapa-10.md`.
 
 ## How to run
+Docker Desktop must be running.
 ```bash
-cd backend && npm install && npm run dev   # terminal 1, port 3001
+cp .env.example .env                       # passwords for the database container
+docker compose up -d                       # MariaDB on port 3306
+cd backend && cp .env.example .env         # same DB_* values as in the root .env
+npm install && npm run dev                 # terminal 1, port 3001
 cd frontend && npm install && npm run dev  # terminal 2, port 5173
 ```
+Reset the database to the sample data: `docker compose down -v`, then `docker compose up -d`.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. `jocuri.js` holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -71,6 +78,12 @@ Three pages behind React Router: the list, a detail page at `/jocuri/:id`, and a
 ## Stage 9: own backend
 `json-server` is gone. The API is an Express server in `backend/`, with REST routes, server-side validation and CORS. Data is still kept in memory and resets on restart.
 
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `jocuri`), with foreign keys, parameterized queries and a JOIN that brings the genre name with every game. Editing is done on the detail page, with the same form used for adding.
+
+    cp .env.example .env
+    docker compose up -d
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -81,7 +94,8 @@ Three pages behind React Router: the list, a detail page at `/jocuri/:id`, and a
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 ---
 

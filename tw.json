@@ -2,5 +2,6 @@
   "resource": "jocuri",
   "title": "titlu",
   "done": "terminat",
-  "sample": { "platforma": "pc" }
+  "sample": { "platforma": "pc", "categorie_id": 1 },
+  "categories": "categorii"
 }

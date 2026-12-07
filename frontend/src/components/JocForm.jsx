@@ -3,46 +3,56 @@ import { PLATFORME } from "../constants.js";
 import styles from "./JocForm.module.css";
 
 const TITLU_MAX = 100;
+const GOL = { titlu: "", platforma: "pc", imagine: "", categorie_id: null, terminat: false };
 
-export default function JocForm({ onAdd }) {
-  const [titlu, setTitlu] = useState("");
-  const [platforma, setPlatforma] = useState("pc");
-  const [imagine, setImagine] = useState("");
+// Folosit și la adăugare (pagina cu lista), și la editare (pagina de detaliu).
+export default function JocForm({
+  categorii = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [titlu, setTitlu] = useState(initial.titlu);
+  const [platforma, setPlatforma] = useState(initial.platforma);
+  const [categorieId, setCategorieId] = useState(initial.categorie_id ?? null);
+  const [imagine, setImagine] = useState(initial.imagine ?? "");
+  const [terminat, setTerminat] = useState(initial.terminat);
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
   function valideaza() {
     const t = titlu.trim();
     if (t === "") return "Titlul este obligatoriu.";
-    if (t.length > TITLU_MAX) return `Titlul are maximum ${TITLU_MAX} caractere.`;
+    if (t.length > TITLU_MAX) return `Titlul are maximum ${TITLU_MAX} de caractere.`;
     return "";
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-
     const mesaj = valideaza();
     if (mesaj) {
       setEroare(mesaj);
       return;
     }
-
     setEroare("");
     setTrimite(true);
-
     try {
-      const imagineFinala = imagine.trim() === "" ? "/default-game.jpg" : imagine.trim();
-      
-      await onAdd({ 
-        titlu: titlu.trim(), 
-        platforma, 
-        terminat: false, 
-        imagine: imagineFinala 
+      await onSubmit({
+        titlu: titlu.trim(),
+        platforma,
+        categorie_id: categorieId,
+        imagine: imagine.trim() || null,
+        terminat,
       });
-      
-      setTitlu("");
-      setPlatforma("pc");
-      setImagine("");
+      if (resetDupaSalvare) {
+        setTitlu(GOL.titlu);
+        setPlatforma(GOL.platforma);
+        setCategorieId(GOL.categorie_id);
+        setImagine(GOL.imagine);
+        setTerminat(GOL.terminat);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -73,25 +83,63 @@ export default function JocForm({ onAdd }) {
           data-testid="form-platforma"
         >
           {PLATFORME.map((p) => (
-            <option key={p.value} value={p.value}>{p.label}</option>
+            <option key={p.value} value={p.value}>
+              {p.label}
+            </option>
           ))}
         </select>
       </label>
-      
+
       <label>
-        Imagine (Nume fișier)
+        Gen
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-categorie_id"
+        >
+          <option value="">Fără gen</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Imagine (opțional)
         <input
           type="text"
           value={imagine}
           onChange={(e) => setImagine(e.target.value)}
-          placeholder="Ex: /hades.jpg (Lasă gol pt. implicit)"
+          placeholder="Ex: /witcher3.jpg"
+          data-testid="form-imagine"
         />
       </label>
 
-      {eroare && <p className="error" data-testid="form-error">{eroare}</p>}
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={terminat}
+            onChange={(e) => setTerminat(e.target.checked)}
+            data-testid="form-terminat"
+          />
+          Terminat
+        </label>
+      )}
+
+      {eroare && (
+        <p className="error" data-testid="form-error">
+          {eroare}
+        </p>
+      )}
 
       <button type="submit" disabled={trimite} data-testid="form-submit">
-        {trimite ? "Se salvează..." : "Adaugă jocul"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );

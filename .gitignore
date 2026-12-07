@@ -1,0 +1,6 @@
+# Dependențe și build
+node_modules
+dist
+
+# Parolele stau doar local; pe GitHub ajung doar fișierele .env.example
+.env

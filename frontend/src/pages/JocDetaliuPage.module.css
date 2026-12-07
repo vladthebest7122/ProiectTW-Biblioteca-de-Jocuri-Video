@@ -15,6 +15,7 @@
 
 .back {
     display: inline-block;
+    align-self: flex-start;
     margin-bottom: 20px;
     font-size: 1rem;
     color: #a5b4fc;
@@ -53,10 +54,19 @@
     width: fit-content;
 }
 
+.meta {
+    margin: 0;
+    flex-wrap: wrap;
+}
+
 .meta>div {
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.meta dd {
+    margin: 0;
 }
 
 .label {
@@ -78,4 +88,36 @@
         flex-direction: column;
         gap: 20px;
     }
+}
+
+/* Etapa 10: butoanele de sub detalii, modul de editare și butonul de anulare */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.edit .back {
+  color: #fff;
+}
+
+.edit h2 {
+  margin-top: 0;
+}
+
+.cancel {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: var(--accent-glow);
 }

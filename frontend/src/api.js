@@ -39,3 +39,7 @@ export function deleteJoc(id) {
 export function fetchJoc(id) {
   return request(`/jocuri/${id}`);
 }
+
+export function fetchCategorii() {
+  return request("/categorii");
+}
