@@ -1,4 +1,4 @@
--- Schema GameVault, Etapa 10
+-- Schema GameVault, Etapele 10-11
 -- Rulează automat la prima pornire a containerului de MariaDB
 -- (montat în /docker-entrypoint-initdb.d prin docker-compose.yml)
 -- Tabela entității este "jocuri"; users și categorii (genurile) rămân ca în ghid.
@@ -48,12 +48,17 @@ CREATE TABLE jocuri (
 -- Date inițiale
 INSERT INTO categorii (nume) VALUES ('RPG'), ('Acțiune'), ('Shooter'), ('Platformer');
 
--- Etapa 10: utilizator demo; autentificarea vine în Etapa 11 (parola nu este folosită încă)
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@gamevault.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@gamevault.local',
+   '$2b$10$jABAhNH//k7yHwPXgj5heeHjW3Dm6sB0Hbvaw4UrdMpz.32MNDkye'),
+  (2, 'Bogdan Demo', 'bogdan@gamevault.local',
+   '$2b$10$jABAhNH//k7yHwPXgj5heeHjW3Dm6sB0Hbvaw4UrdMpz.32MNDkye');
 
+-- Jocuri diferite pentru fiecare utilizator, ca separarea datelor să se vadă
 INSERT INTO jocuri (user_id, categorie_id, titlu, terminat, platforma, imagine) VALUES
   (1, 1, 'The Witcher 3', TRUE, 'pc', '/witcher3.jpg'),
   (1, 2, 'God of War', FALSE, 'playstation', '/godofwar.jpg'),
   (1, 3, 'Halo Infinite', FALSE, 'xbox', '/halo.jpg'),
-  (1, NULL, 'Joc fără categorie', FALSE, 'switch', NULL);
+  (2, 4, 'Hollow Knight', FALSE, 'switch', NULL),
+  (2, NULL, 'Minecraft', TRUE, 'pc', NULL);

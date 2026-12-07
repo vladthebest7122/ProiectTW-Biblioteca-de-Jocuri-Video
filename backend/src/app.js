@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import jocuriRouter from "./routes/jocuri.js";
 import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -12,7 +14,9 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/jocuri", jocuriRouter);
+app.use("/auth", authRouter);
+// Tot ce e sub /jocuri cere un token valid
+app.use("/jocuri", requireAuth, jocuriRouter);
 app.use("/categorii", categoriiRouter);
 
 app.use((req, res) => {

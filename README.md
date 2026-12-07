@@ -8,7 +8,7 @@ A personal library to track owned video games and their completion status.
 | Completed | boolean | toggled from the list, default false |
 | Platform | fixed values | PC, PlayStation, Xbox, Switch |
 | Genre | relation | table `categorii`: RPG, Acțiune, Shooter, Platformer (optional) |
-| Owner | relation | the owner of the game (from week 11) |
+| Owner | relation | `user_id`, always taken from the JWT token (from stage 11) |
 
 Sample data used across all stages:
 1. The Witcher 3, completed, PC, RPG
@@ -28,6 +28,7 @@ Sample data used across all stages:
 | Stage 8 | Gemini | React Router setup (list, detail, about, 404 pages), shared `Layout`, and CSS Modules migration. |
 | Stage 9 | Gemini | Node.js and Express backend, REST routes, server-side validation, CORS configuration, and removing `json-server`. |
 | Stage 10 | Claude (Claude Code) | MariaDB in Docker Compose, schema with foreign keys, connection pool, parameterized queries with a LEFT JOIN, and editing from the detail page. |
+| Stage 11 | Claude (Claude Code) | Register and login with bcrypt and JWT, the `requireAuth` middleware, the ownership rule (`req.user.id`), and the React auth context with private routes. |
 
 Details per stage:
 - Stage 1: Used Gemini to generate the initial HTML, CSS, and Markdown files. See `ai-log/etapa-01.md`.
@@ -40,17 +41,20 @@ Details per stage:
 - Stage 8: Used Gemini to set up React Router (list, detail, about, and 404 pages), create a shared `Layout`, and migrate styles to CSS Modules. See `ai-log/etapa-08.md`.
 - Stage 9: Used Gemini to build the Node.js and Express backend, implement REST routes with server-side validation and CORS, and remove `json-server`. See `ai-log/etapa-09.md`.
 - Stage 10: Used Claude (Claude Code) to move the data into MariaDB (Docker Compose, `schema.sql`, `db.js`), rewrite the routes with parameterized queries and a JOIN, and reuse the form for editing on the detail page. See `ai-log/etapa-10.md`.
+- Stage 11: Used Claude (Claude Code) to add accounts (bcrypt password hashes, JWT tokens, `requireAuth` middleware), filter every query by the user id from the token, and build the login, register and private routes in React. See `ai-log/etapa-11.md`.
 
 ## How to run
 Docker Desktop must be running.
 ```bash
 cp .env.example .env                       # passwords for the database container
 docker compose up -d                       # MariaDB on port 3306
-cd backend && cp .env.example .env         # same DB_* values as in the root .env
+cd backend && cp .env.example .env         # same DB_* values as in the root .env, plus your own JWT_SECRET
 npm install && npm run dev                 # terminal 1, port 3001
 cd frontend && npm install && npm run dev  # terminal 2, port 5173
 ```
 Reset the database to the sample data: `docker compose down -v`, then `docker compose up -d`.
+
+Demo accounts: `ana@gamevault.local` and `bogdan@gamevault.local`, password `parola123`.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. `jocuri.js` holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -84,6 +88,9 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `jocur
     cp .env.example .env
     docker compose up -d
 
+## Stage 11: authentication
+Register and login with hashed passwords and JWT. Every game belongs to a user, and the user id always comes from the token, never from the request body. Demo accounts: ana@gamevault.local and bogdan@gamevault.local, password parola123.
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -95,7 +102,8 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `jocur
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 ---
 

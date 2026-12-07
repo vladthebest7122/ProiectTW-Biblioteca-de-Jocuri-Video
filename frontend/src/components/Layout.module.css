@@ -106,3 +106,27 @@
     margin: 0 auto 60px auto;
     padding: 0 20px;
 }
+
+/* Etapa 11: numele utilizatorului și butonul de ieșire */
+.user {
+    padding: 0 8px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.logout {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text-main);
+    border-radius: 12px;
+    padding: 7px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.logout:hover {
+    background: var(--accent);
+    color: white;
+}
