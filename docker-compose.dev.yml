@@ -1,0 +1,6 @@
+# Doar pentru dezvoltare cu npm run dev: publică portul bazei pe calculator.
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+services:
+  db:
+    ports:
+      - "${DB_PORT:-3306}:3306"

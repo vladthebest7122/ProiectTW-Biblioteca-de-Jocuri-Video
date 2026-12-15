@@ -1,0 +1,110 @@
+/* Bara de progres a jocului: o singură bară cu gradient, care e și slider */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+}
+
+.procent,
+.procentBtn {
+  color: #fff;
+  font: inherit;
+}
+
+/* procentul pe care se dă click ca să fie scris de mână */
+.procentBtn {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  border-radius: 4px;
+  cursor: text;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+.procentBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.inputText {
+  width: 4.5em;
+  padding: 1px 4px;
+  font: inherit;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  text-align: right;
+}
+
+/* partea umplută = gradientul, lățimea vine din --val (0-100) */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(to right, var(--accent), #22c55e) 0 0 / calc(var(--val) * 1%) 100% no-repeat,
+    rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  outline: none;
+}
+
+.slider:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+}
+
+.slider::-moz-range-track {
+  background: transparent;
+}
+
+/* joc terminat: bara rămâne, dar fără buton de tras */
+.slider:disabled {
+  cursor: default;
+}
+
+.slider:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+.slider:disabled::-moz-range-thumb {
+  visibility: hidden;
+}
+
+.eroare {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #fca5a5;
+}

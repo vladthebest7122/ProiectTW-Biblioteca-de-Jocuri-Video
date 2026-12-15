@@ -56,6 +56,12 @@ export default function JocuriPage() {
     }
   }
 
+  // Eroarea e afișată de bara de progres, care revine la valoarea salvată
+  async function handleProgres(id, progres) {
+    const actualizat = await updateJoc(id, { progres });
+    setJocuri((prev) => prev.map((j) => (j.id === id ? actualizat : j)));
+  }
+
   async function handleDelete(id) {
     try {
       await deleteJoc(id);
@@ -97,6 +103,7 @@ export default function JocuriPage() {
             jocuri={jocuri}
             onToggle={handleToggle}
             onDelete={handleDelete}
+            onProgres={handleProgres}
           />
         )}
       </section>

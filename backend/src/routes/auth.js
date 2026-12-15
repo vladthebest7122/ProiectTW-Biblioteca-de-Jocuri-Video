@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { pool } from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
+import { seteazaCodNou } from "../codPrieten.js";
 
 const router = Router();
 
@@ -20,7 +21,13 @@ function creeazaToken(user) {
 
 // Hash-ul parolei nu pleacă niciodată către client
 function userPublic(user) {
-  return { id: user.id, nume: user.nume, email: user.email };
+  return {
+    id: user.id,
+    nume: user.nume,
+    email: user.email,
+    nickname: user.nickname ?? null,
+    avatar: user.avatar ?? null,
+  };
 }
 
 // POST /auth/register
@@ -44,6 +51,8 @@ router.post("/register", async (req, res) => {
       [nume, email, parolaHash]
     );
     const user = { id: result.insertId, nume, email };
+    // codul unic pentru adăugarea ca prieten
+    await seteazaCodNou(user.id);
     res.status(201).json({ token: creeazaToken(user), user: userPublic(user) });
   } catch (err) {
     if (err.code === "ER_DUP_ENTRY") {
@@ -59,7 +68,7 @@ router.post("/login", async (req, res) => {
   const parola = String(req.body?.parola ?? "");
 
   const [rows] = await pool.query(
-    "SELECT id, nume, email, parola_hash FROM users WHERE email = ?",
+    "SELECT id, nume, email, nickname, avatar, parola_hash FROM users WHERE email = ?",
     [email]
   );
   const user = rows[0];
@@ -75,7 +84,7 @@ router.post("/login", async (req, res) => {
 // GET /auth/me (verifică token-ul și întoarce utilizatorul curent)
 router.get("/me", requireAuth, async (req, res) => {
   const [rows] = await pool.query(
-    "SELECT id, nume, email FROM users WHERE id = ?",
+    "SELECT id, nume, email, nickname, avatar FROM users WHERE id = ?",
     [req.user.id]
   );
   if (rows.length === 0) {

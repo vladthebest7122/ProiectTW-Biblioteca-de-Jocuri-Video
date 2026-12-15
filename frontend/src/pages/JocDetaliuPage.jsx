@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import JocForm from "../components/JocForm.jsx";
+import BaraProgres from "../components/BaraProgres.jsx";
+import RatingRecenzie from "../components/RatingRecenzie.jsx";
 import { deleteJoc, fetchCategorii, fetchJoc, updateJoc } from "../api.js";
 import { ETICHETE_PLATFORMA } from "../constants.js";
 import styles from "./JocDetaliuPage.module.css";
@@ -13,6 +15,7 @@ export default function JocDetaliuPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [editare, setEditare] = useState(false);
+  const [seSchimbaStatus, setSeSchimbaStatus] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -40,6 +43,30 @@ export default function JocDetaliuPage() {
     const actualizat = await updateJoc(joc.id, modificari);
     setJoc(actualizat);
     setEditare(false);
+  }
+
+  async function handleProgres(progres) {
+    const actualizat = await updateJoc(joc.id, { progres });
+    setJoc(actualizat);
+  }
+
+  async function handleToggle() {
+    try {
+      setSeSchimbaStatus(true);
+      setError(null);
+      const actualizat = await updateJoc(joc.id, { terminat: !joc.terminat });
+      setJoc(actualizat);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSeSchimbaStatus(false);
+    }
+  }
+
+  // aruncă eroarea mai departe, ca formularul de rating să o afișeze
+  async function handleRating(modificari) {
+    const actualizat = await updateJoc(joc.id, modificari);
+    setJoc(actualizat);
   }
 
   async function handleDelete() {
@@ -122,13 +149,48 @@ export default function JocDetaliuPage() {
           </div>
           <div>
             <dt className={styles.label}>Status</dt>
-            <dd className={styles.val}>{joc.terminat ? "Terminat" : "Neterminat"}</dd>
+            <dd className={styles.val}>
+              {/* bifarea „terminat” direct din pagina jocului; serverul mută bara
+                  la 100% (sau înapoi) și afișează / ascunde rating-ul */}
+              <label className={styles.toggle}>
+                <input
+                  type="checkbox"
+                  checked={joc.terminat}
+                  disabled={seSchimbaStatus}
+                  onChange={handleToggle}
+                  data-testid="detail-toggle"
+                  aria-label={`Marchează ${joc.titlu} ca terminat`}
+                />
+                {joc.terminat ? "Terminat" : "Neterminat"}
+              </label>
+            </dd>
           </div>
           <div>
             <dt className={styles.label}>Adăugat la</dt>
             <dd className={styles.val}>{new Date(joc.created_at).toLocaleString("ro-RO")}</dd>
           </div>
         </dl>
+
+        <div className={styles.progres}>
+          <BaraProgres
+            progres={joc.progres}
+            editabil={!joc.terminat}
+            onSchimba={handleProgres}
+            titlu={joc.titlu}
+          />
+        </div>
+
+        {/* rating-ul și recenzia apar doar după ce jocul e marcat „Terminat” */}
+        {joc.terminat && (
+          <div className={styles.progres}>
+            <RatingRecenzie
+              key={joc.id}
+              nota={joc.nota}
+              recenzie={joc.recenzie}
+              onSalveaza={handleRating}
+            />
+          </div>
+        )}
 
         {error && (
           <p className="error" data-testid="error">

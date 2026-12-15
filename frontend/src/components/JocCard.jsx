@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { ETICHETE_PLATFORMA } from "../constants.js";
+import BaraProgres from "./BaraProgres.jsx";
+import { Stele } from "./RatingRecenzie.jsx";
 import styles from "./JocCard.module.css";
 
-export default function JocCard({ joc, onToggle, onDelete }) {
+export default function JocCard({ joc, onToggle, onDelete, onProgres }) {
   // Fără imagine, cardul rămâne doar cu gradientul închis
   const gradient = "linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9))";
   const cardStyle = {
@@ -41,9 +43,19 @@ export default function JocCard({ joc, onToggle, onDelete }) {
         )}
       </div>
 
+      {/* progresul se poate modifica manual doar până la terminarea jocului */}
+      <BaraProgres
+        progres={joc.progres}
+        editabil={!joc.terminat}
+        onSchimba={(valoare) => onProgres(joc.id, valoare)}
+        titlu={joc.titlu}
+      />
+
       <div className={styles.footer}>
         <span className={styles.status}>
           {joc.terminat ? "Terminat" : "Neterminat"}
+          {/* rating-ul se vede pe card doar la jocurile terminate */}
+          {joc.terminat && joc.nota != null && <Stele nota={joc.nota} mic />}
         </span>
         <button
           className={styles.btnDanger}

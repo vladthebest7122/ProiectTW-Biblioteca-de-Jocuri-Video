@@ -1,0 +1,454 @@
+/* Pagina de profil: panouri închise (ca pe cardurile jocurilor), cu accentul
+   în culoarea aleasă de utilizator (--profil) */
+.profil {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #f1f5f9;
+}
+
+.antet {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+  min-height: 260px;
+  padding: 36px;
+  border-radius: 24px;
+  background-color: #1e1b4b;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* dunga colorată de sus și o lumină discretă în culoarea profilului */
+.antet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 100%, color-mix(in srgb, var(--profil) 45%, transparent), transparent 60%);
+  pointer-events: none;
+}
+
+.antet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--profil);
+}
+
+.avatarMare {
+  position: relative;
+  border: 4px solid var(--profil);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--profil) 60%, transparent);
+}
+
+.identitate {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.nickname {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.numeReal {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  color: #cbd5e1;
+}
+
+.membru {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: color-mix(in srgb, var(--profil) 55%, white);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.privat {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #e2e8f0;
+}
+
+.bio {
+  margin: 14px 0 0;
+  max-width: 620px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e2e8f0;
+}
+
+.btnEdit {
+  position: relative;
+  align-self: flex-start;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--profil);
+  background: rgba(15, 23, 42, 0.6);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+
+.btnEdit:hover {
+  background: var(--profil);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coloanaPrincipala {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.cutie {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.titluCutie {
+  margin: 0 0 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+}
+
+/* Vitrina: jocul preferat, mare, cu imaginea lui de fundal */
+.vitrina {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #1e1b4b;
+  background-size: cover;
+  background-position: center;
+  border-left: 4px solid var(--profil);
+}
+
+.vitrinaTitlu {
+  margin: 12px 0 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+}
+
+.vitrinaJos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.vitrinaJos > :first-child {
+  flex: 1;
+  min-width: 180px;
+}
+
+.gen {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+}
+
+.taburi {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #94a3b8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.tab:hover {
+  color: #fff;
+}
+
+.tabActiv {
+  color: #fff;
+  border-bottom-color: var(--profil);
+}
+
+.listaJocuri,
+.listaRecenzii {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.randJoc {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.2s;
+}
+
+.randJoc:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.miniatura {
+  width: 96px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: #1e1b4b;
+  background-size: cover;
+  background-position: center;
+}
+
+.randInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.randSus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.randJos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.randJos > :first-child {
+  flex: 1;
+}
+
+.titluJoc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+a.titluJoc:hover {
+  color: color-mix(in srgb, var(--profil) 50%, white);
+  text-decoration: underline;
+}
+
+.eticheta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.recenzie {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background-color: #1e1b4b;
+  background-size: cover;
+  background-position: center;
+  border-left: 3px solid var(--profil);
+}
+
+.textRecenzie {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-style: italic;
+  color: #e2e8f0;
+}
+
+.gol {
+  color: #94a3b8;
+  font-style: italic;
+  margin: 0;
+}
+
+.statistici {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat dt {
+  color: #cbd5e1;
+}
+
+.stat dd {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--profil) 40%, white);
+}
+
+.progresMediu {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+}
+
+.baraMica {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.baraFundal {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.baraPlina {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--profil), color-mix(in srgb, var(--profil) 40%, white));
+}
+
+.baraProcent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 3ch;
+  text-align: right;
+}
+
+/* Butoanele de prietenie din antetul profilului altcuiva */
+.actiuniPrietenie {
+  position: relative;
+  align-self: flex-start;
+  color: #fff;
+}
+
+.coloanaLaterala {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.titluCuLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.linkMic {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--profil) 50%, white);
+  text-decoration: none;
+}
+
+.linkMic:hover {
+  text-decoration: underline;
+}
+
+.gridPrieteni {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 12px 8px;
+}
+
+.prieten {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.prieten:hover {
+  color: color-mix(in srgb, var(--profil) 50%, white);
+}
+
+.numePrieten {
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

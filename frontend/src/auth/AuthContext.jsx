@@ -36,8 +36,15 @@ export function AuthProvider({ children }) {
     setUser(user);
   }
 
+  // după editarea profilului: antetul afișează imediat noul nickname / noua poză
+  const actualizeazaUser = useCallback((modificari) => {
+    setUser((u) => (u ? { ...u, ...modificari } : u));
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, verificare, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, verificare, login, register, logout, actualizeazaUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

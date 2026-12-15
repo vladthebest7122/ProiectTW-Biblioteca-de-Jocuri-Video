@@ -1,2 +1,4 @@
 node_modules
 .env
+# Pozele de profil încărcate de utilizatori
+uploads

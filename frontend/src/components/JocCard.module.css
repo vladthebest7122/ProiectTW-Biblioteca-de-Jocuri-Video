@@ -8,7 +8,7 @@
     position: relative;
     overflow: hidden;
     color: #ffffff;
-    height: 260px;
+    min-height: 300px;
     width: 100%;
     transition: all 0.4s;
 }
@@ -62,7 +62,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 12px;
 }
 
 .status {

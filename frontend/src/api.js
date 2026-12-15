@@ -91,3 +91,84 @@ export function deleteJoc(id) {
 export function fetchCategorii() {
   return request("/categorii");
 }
+
+// Profiluri
+export function fetchProfiluri() {
+  return request("/profil");
+}
+
+export function fetchProfil(id) {
+  return request(`/profil/${id}`);
+}
+
+export function updateProfil(changes) {
+  return request("/profil", { method: "PATCH", body: JSON.stringify(changes) });
+}
+
+// Poza se trimite ca atare (corpul cererii este fișierul), nu ca JSON
+export function uploadAvatar(fisier) {
+  return request("/profil/avatar", {
+    method: "PUT",
+    body: fisier,
+    headers: { "Content-Type": fisier.type },
+  });
+}
+
+export function deleteAvatar() {
+  return request("/profil/avatar", { method: "DELETE" });
+}
+
+// Pozele de profil sunt servite de API, nu de serverul Vite
+export function urlAvatar(cale) {
+  return cale ? `${API_URL}${cale}` : null;
+}
+
+// Prieteni
+export function fetchPrieteni() {
+  return request("/prieteni");
+}
+
+// numerele din meniul lateral: cereri de prietenie noi și mesaje necitite
+export function fetchRezumatPrieteni() {
+  return request("/prieteni/rezumat");
+}
+
+export function cautaUtilizatori(q) {
+  return request(`/prieteni/cauta?q=${encodeURIComponent(q)}`);
+}
+
+// prin căutare / profil: { user_id }; prin cod: { cod }
+export function trimiteCererePrietenie(date) {
+  return request("/prieteni/cereri", { method: "POST", body: JSON.stringify(date) });
+}
+
+export function acceptaCererePrietenie(userId) {
+  return request(`/prieteni/cereri/${userId}/accepta`, { method: "POST" });
+}
+
+// refuză o cerere primită, anulează una trimisă sau șterge un prieten
+export function stergePrietenie(userId) {
+  return request(`/prieteni/${userId}`, { method: "DELETE" });
+}
+
+export function regenereazaCodPrieten() {
+  return request("/prieteni/cod", { method: "POST" });
+}
+
+// Chat
+export function fetchConversatii() {
+  return request("/mesaje");
+}
+
+// optiuni: { dupa } pentru mesajele noi, { inainte } pentru cele mai vechi
+export function fetchMesaje(userId, optiuni = {}) {
+  const params = new URLSearchParams();
+  if (optiuni.dupa) params.set("dupa", optiuni.dupa);
+  if (optiuni.inainte) params.set("inainte", optiuni.inainte);
+  const qs = params.toString();
+  return request(`/mesaje/${userId}${qs ? `?${qs}` : ""}`);
+}
+
+export function trimiteMesaj(userId, text) {
+  return request(`/mesaje/${userId}`, { method: "POST", body: JSON.stringify({ text }) });
+}

@@ -29,6 +29,7 @@ Sample data used across all stages:
 | Stage 9 | Gemini | Node.js and Express backend, REST routes, server-side validation, CORS configuration, and removing `json-server`. |
 | Stage 10 | Claude (Claude Code) | MariaDB in Docker Compose, schema with foreign keys, connection pool, parameterized queries with a LEFT JOIN, and editing from the detail page. |
 | Stage 11 | Claude (Claude Code) | Register and login with bcrypt and JWT, the `requireAuth` middleware, the ownership rule (`req.user.id`), and the React auth context with private routes. |
+| Stage 12 | Claude (Claude Code) | Dockerfiles for backend and frontend (multi-stage build with nginx), the full three-service `docker-compose.yml`, DB connection retries, and the clean-clone start test. |
 
 Details per stage:
 - Stage 1: Used Gemini to generate the initial HTML, CSS, and Markdown files. See `ai-log/etapa-01.md`.
@@ -42,17 +43,23 @@ Details per stage:
 - Stage 9: Used Gemini to build the Node.js and Express backend, implement REST routes with server-side validation and CORS, and remove `json-server`. See `ai-log/etapa-09.md`.
 - Stage 10: Used Claude (Claude Code) to move the data into MariaDB (Docker Compose, `schema.sql`, `db.js`), rewrite the routes with parameterized queries and a JOIN, and reuse the form for editing on the detail page. See `ai-log/etapa-10.md`.
 - Stage 11: Used Claude (Claude Code) to add accounts (bcrypt password hashes, JWT tokens, `requireAuth` middleware), filter every query by the user id from the token, and build the login, register and private routes in React. See `ai-log/etapa-11.md`.
+- Stage 12: Used Claude (Claude Code) to containerize the whole app (backend Dockerfile running as `node`, multi-stage frontend Dockerfile served by nginx with `try_files`), wire the three services in `docker-compose.yml`, and retry the DB connection on startup. See `ai-log/etapa-12.md`.
 
 ## How to run
-Docker Desktop must be running.
+Docker Desktop must be running. The whole app starts with one command:
 ```bash
-cp .env.example .env                       # passwords for the database container
-docker compose up -d                       # MariaDB on port 3306
+cp .env.example .env        # then change the passwords and JWT_SECRET
+docker compose up --build   # app on http://localhost:8080, API on http://localhost:3001
+```
+Stop: `docker compose down` (data is kept). Reset the database to the sample data: `docker compose down -v`, then `docker compose up --build`.
+
+For development with hot reload, only the database runs in Docker:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # MariaDB on DB_PORT (default 3306)
 cd backend && cp .env.example .env         # same DB_* values as in the root .env, plus your own JWT_SECRET
 npm install && npm run dev                 # terminal 1, port 3001
 cd frontend && npm install && npm run dev  # terminal 2, port 5173
 ```
-Reset the database to the sample data: `docker compose down -v`, then `docker compose up -d`.
 
 Demo accounts: `ana@gamevault.local` and `bogdan@gamevault.local`, password `parola123`.
 
@@ -91,6 +98,15 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `jocur
 ## Stage 11: authentication
 Register and login with hashed passwords and JWT. Every game belongs to a user, and the user id always comes from the token, never from the request body. Demo accounts: ana@gamevault.local and bogdan@gamevault.local, password parola123.
 
+## Stage 12: Docker Compose
+The whole app runs with one command: nginx serves the built frontend,
+Node runs the API, MariaDB keeps the data.
+
+    cp .env.example .env
+    docker compose up --build
+
+App: http://localhost:8080 · API: http://localhost:3001
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
@@ -103,7 +119,8 @@ Register and login with hashed passwords and JWT. Every game belongs to a user, 
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
-- [ ] Stage 12: Docker Compose
+- [x] Stage 12: Docker Compose
+- [ ] Stage 13: final presentation
 
 ---
 
